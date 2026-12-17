@@ -95,14 +95,45 @@ JNS.AirfieldOps.dll (v1.0.0) is included directly in the mod root folder:
   post-power-up runway brake hold, engine warm-up wait, and launch delays on land airbases
   for true immediate roll-and-go takeoffs (preserving runway clearance and carrier catapults).
   Settings are generated after first launch in BepInEx\config\com.jns.airfieldops.cfg
-  (Enabled, OnlyJnsAirfields, ApplyToCarriers, SkipRunwayHoldDelay, MinLaunchIntervalSeconds,
-  TaxiSpeedMultiplier, plus [MapLayer] Enabled, DefaultVisible, ToggleKey, ExcludedFiles).
-  Press Ctrl+Shift+J during any mission to toggle the optional JNS Strategic Installations
-  map layer (lazy-loaded on first toggle by default, and automatically deduplicated against
-  vanilla/mission markers and across all 20 installation files). Local size-capped logs
-  (256 KB) write to BepInEx\JNS.AirfieldOps.log.
+  (Enabled, ContextMenuEnabled, OnlyJnsAirfields, ApplyToCarriers, SkipRunwayHoldDelay,
+  MinLaunchIntervalSeconds, TaxiSpeedMultiplier, plus [MapLayer] Enabled, DefaultVisible,
+  ToggleKey, ExcludedFiles). Right-click any airfield (3D view or 2D tactical map) and open
+  "JNS: Airfield Ops" to Add Aircraft... (even on Debug-spawned airfields), Flatten & Redraw
+  Terrain, or Show/Hide Strategic Map Layer (optional fallback hotkey: F9, set to None to
+  disable). The map layer is lazy-loaded on first toggle by default and automatically
+  deduplicated against vanilla/mission markers and across all 20 installation files. Local
+  size-capped logs (256 KB) write to BepInEx\JNS.AirfieldOps.log.
 - Without BepInEx / Keel (vanilla):
   Sea Power ignores the DLL cleanly; all 3,100+ strategic installations and 8 jns_* airfields
   still work normally using the INI-level LaunchDelay=0 and TakeOffTime=0 tuning.
 - Source code & build script live in plugin_src/ (omit plugin_src/ and tests/ when uploading
   to Steam Workshop if you prefer not to ship dev files).
+
+Version History
+---------------
+v1.0.1 (2026-12-17)
+- Added native right-click "JNS: Airfield Ops" context menu on airfields (3D view and 2D
+  tactical map): Add Aircraft..., Flatten & Redraw Terrain, and Show/Hide Strategic Map Layer.
+- Added in-mission Aircraft Spawner popup (FlightDeck.AddVehicle) with live hangar counter,
+  searchable aircraft/helicopter list, squadron field, and quantity presets (1/2/4/8/12).
+- Added runtime Flatten & Redraw Terrain trigger (AutoFlattener + TerrainManager.redrawTerrain)
+  for Debug-spawned airfields.
+- Added explicit AutoFlatten=True and MaskVegetation=True to all 8 land_units/jns_*.ini files.
+- Changed default optional map-layer hotkey from Ctrl+Shift+J (AMD Adrenalin conflict) to F9.
+- Added ContextMenuEnabled (true) to BepInEx\config\com.jns.airfieldops.cfg.
+
+v1.0.0 (2026-12-17)
+- Expanded campaigns/ from 9 baseline files to 24 validated INI files (3,100+ locations),
+  plus GlobalAirports_JNS.ini (969 airports) and GlobalPorts_JNS.ini (600 ports).
+- Incorporated and removed legacy Custom_Airports_Bases_JNS.ini, Custom_Ports_JNS.ini, and
+  Custom_Cities_JNS.ini with normalised Nation names and zero duplicates.
+- Added 8 empty generic jns_<name> airbase & airport templates (5 to 200 aircraft) across
+  Unknown (Neutral) + 13 major factions with Unlimited ammo and zero-delay INI takeoff tuning.
+- Fixed swapped donor models between jns_highway_strip (5) and jns_austere_airfield (12).
+- Bundled optional JNS.AirfieldOps.dll (loaded via R.A.T.S. Sea Power Keel 3835527459) to
+  bypass the hardcoded 5-second runway brake hold and add the deduplicated Strategic Map Layer.
+- Published GitHub repository: https://github.com/jacosmitza/JNS-Strategic-Installations
+
+v0.1.0 (2026-11-26)
+- Initial Steam Workshop release (ID: 3846319396) with 9 baseline campaigns/*.ini files,
+  _info.ini, thumbnail.jpg, and README.txt.
