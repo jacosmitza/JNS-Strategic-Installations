@@ -5,11 +5,12 @@ Author: _JNS
 Game: Sea Power: Naval Combat in the Missile Age (Steam App ID: 1286220)
 Target Game Version: v0.9.x
 
-Steam Workshop
---------------
-URL: https://steamcommunity.com/sharedfiles/filedetails/?id=3846319396
+Steam Workshop & GitHub
+-----------------------
+GitHub Repository (Open Source): https://github.com/jacosmitza/JNS-Strategic-Installations
+Steam Workshop URL: https://steamcommunity.com/sharedfiles/filedetails/?id=3846319396
 Workshop ID: 3846319396
-Subscribed Folder: E:\SteamLibrary\steamapps\workshop\content\1286220\3846319396
+Subscribed Folder: Steam\steamapps\workshop\content\1286220\3846319396
 
 Overview
 --------
@@ -99,15 +100,17 @@ JNS.AirfieldOps.dll (v1.0.0) is included directly in the mod root folder:
   MinLaunchIntervalSeconds, TaxiSpeedMultiplier, plus [MapLayer] Enabled, DefaultVisible,
   ToggleKey, ExcludedFiles). Right-click any airfield (3D view or 2D tactical map) and open
   "JNS: Airfield Ops" to Add Aircraft... (even on Debug-spawned airfields), Flatten & Redraw
-  Terrain, or Show/Hide Strategic Map Layer (optional fallback hotkey: F9, set to None to
-  disable). The map layer is lazy-loaded on first toggle by default and automatically
+  Terrain, or Show/Hide Strategic Map Layer (optional fallback hotkey is unbound by default; set ToggleKey in
+  com.jns.airfieldops.cfg if desired). The map layer is lazy-loaded on first toggle by default and automatically
   deduplicated against vanilla/mission markers and across all 20 installation files. Local
   size-capped logs (256 KB) write to BepInEx\JNS.AirfieldOps.log.
 - Without BepInEx / Keel (vanilla):
   Sea Power ignores the DLL cleanly; all 3,100+ strategic installations and 8 jns_* airfields
   still work normally using the INI-level LaunchDelay=0 and TakeOffTime=0 tuning.
-- Source code & build script live in plugin_src/ (omit plugin_src/ and tests/ when uploading
-  to Steam Workshop if you prefer not to ship dev files).
+- Source code & build script (Workshop code-mod policy compliance): Full matching C# source
+  code and build.ps1 are published publicly in plugin_src/ at
+  https://github.com/jacosmitza/JNS-Strategic-Installations/tree/main/plugin_src (per Triassic
+  Games Steam News 732561499267008087).
 
 Version History
 ---------------
@@ -119,7 +122,7 @@ v1.0.1 (2026-12-17)
 - Added runtime Flatten & Redraw Terrain trigger (AutoFlattener + TerrainManager.redrawTerrain)
   for Debug-spawned airfields.
 - Added explicit AutoFlatten=True and MaskVegetation=True to all 8 land_units/jns_*.ini files.
-- Changed default optional map-layer hotkey from Ctrl+Shift+J (AMD Adrenalin conflict) to F9.
+- Removed default map-layer hotkey (unbound by default) to avoid F9 Quick Load and AMD Adrenalin conflicts.
 - Added ContextMenuEnabled (true) to BepInEx\config\com.jns.airfieldops.cfg.
 
 v1.0.0 (2026-12-17)
